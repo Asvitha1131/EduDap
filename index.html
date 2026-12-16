@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AdaptEd | Interactive Learning</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">A</span>
+            <div>
+                <h2>AdaptEd</h2>
+                <small>Learn. Interact. Improve.</small>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-view="overview">Home</button>
+            <button class="nav-link" data-view="teacher">Teacher</button>
+            <button class="nav-link" data-view="student">Student</button>
+            <button class="nav-link" data-view="reports">Reports</button>
+        </nav>
+    </header>
+
+
+    <main class="container">
+
+        <!-- HOME / OVERVIEW -->
+        <section id="overview" class="view active">
+
+            <div class="welcome">
+                <div>
+                    <p class="small-heading">WELCOME TO ADAPTED LEARNING</p>
+
+                    <h1>Make Learning More Interactive.</h1>
+
+                    <p>
+                        A common platform for teachers and students
+                        to connect, participate and improve learning
+                        through interactive quizzes.
+                    </p>
+
+                    <div class="welcome-buttons">
+                        <button class="primary-btn" data-go="teacher">
+                            Teacher Portal
+                        </button>
+
+                        <button class="secondary-btn" data-go="student">
+                            Student Portal
+                        </button>
+                    </div>
+                </div>
+
+                <div class="welcome-art">
+                    <div class="art-circle">
+                        <span>✦</span>
+                        <h2>Learn</h2>
+                        <h2>Grow</h2>
+                        <h2>Succeed</h2>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="statistics">
+
+                <div class="stat-box">
+                    <span>📝</span>
+                    <h2 id="totalQuizzes">0</h2>
+                    <p>Available Quizzes</p>
+                </div>
+
+                <div class="stat-box">
+                    <span>👥</span>
+                    <h2 id="totalAttempts">0</h2>
+                    <p>Student Attempts</p>
+                </div>
+
+                <div class="stat-box">
+                    <span>📊</span>
+                    <h2 id="averageScore">0%</h2>
+                    <p>Average Score</p>
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+                <h2>Explore AdaptEd</h2>
+                <p>Choose your role to get started.</p>
+            </div>
+
+
+            <div class="role-container">
+
+                <div class="role-box">
+                    <div class="role-symbol">👩‍🏫</div>
+
+                    <h3>Teacher Portal</h3>
+
+                    <p>
+                        Create quizzes, add questions and
+                        analyse student performance.
+                    </p>
+
+                    <button class="primary-btn" data-go="teacher">
+                        Get Started
+                    </button>
+                </div>
+
+
+                <div class="role-box">
+                    <div class="role-symbol">🎓</div>
+
+                    <h3>Student Portal</h3>
+
+                    <p>
+                        Explore available quizzes,
+                        submit answers and view your score.
+                    </p>
+
+                    <button class="primary-btn" data-go="student">
+                        Get Started
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEACHER PORTAL -->
+        <section id="teacher" class="view">
+
+            <div class="page-heading">
+                <p class="small-heading">TEACHER PORTAL</p>
+                <h1>Create a Quiz</h1>
+
+                <p>
+                    Prepare questions and publish quizzes
+                    for students to attempt.
+                </p>
+            </div>
+
+
+            <form id="quizForm" class="form-card">
+
+                <label for="quizTitle">Quiz Title</label>
+                <input
+                    type="text"
+                    id="quizTitle"
+                    placeholder="Example: Mathematics - Unit 1"
+                    required
+                >
+
+                <label for="quizSubject">Subject</label>
+                <input
+                    type="text"
+                    id="quizSubject"
+                    placeholder="Enter subject name"
+                    required
+                >
+
+                <label for="quizDescription">Description</label>
+                <textarea
+                    id="quizDescription"
+                    placeholder="Enter a short description"
+                    rows="3"
+                ></textarea>
+
+
+                <div class="section-title question-title">
+                    <h2>Quiz Questions</h2>
+
+                    <button
+                        type="button"
+                        id="addQuestionBtn"
+                        class="secondary-btn"
+                    >
+                        + Add Question
+                    </button>
+                </div>
+
+
+                <div id="questionBuilder"></div>
+
+
+                <button type="submit" class="primary-btn full-btn">
+                    Publish Quiz
+                </button>
+
+            </form>
+
+            <div class="section-title existing-title">
+                <h2>Published Quizzes</h2>
+            </div>
+
+            <div id="teacherQuizList"></div>
+
+        </section>
+
+
+        <!-- STUDENT PORTAL -->
+        <section id="student" class="view">
+
+            <div class="page-heading">
+                <p class="small-heading">STUDENT PORTAL</p>
+
+                <h1>Ready to Learn?</h1>
+
+                <p>
+                    Select a quiz, answer the questions
+                    and check your performance.
+                </p>
+            </div>
+
+
+            <form id="studentForm" class="form-card">
+
+                <label for="studentName">Student Name</label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+
+                <label for="quizSelect">Choose a Quiz</label>
+
+                <select id="quizSelect" required>
+                    <option value="">Select an available quiz</option>
+                </select>
+
+
+                <div id="quizQuestions"></div>
+
+
+                <button
+                    type="submit"
+                    id="submitQuizBtn"
+                    class="primary-btn full-btn"
+                    disabled
+                >
+                    Submit Answers
+                </button>
+
+            </form>
+
+
+            <div id="studentResult" class="result-card hidden"></div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section id="reports" class="view">
+
+            <div class="page-heading">
+                <p class="small-heading">PERFORMANCE ANALYSIS</p>
+
+                <h1>Student Reports</h1>
+
+                <p>
+                    Review quiz attempts and understand
+                    student performance.
+                </p>
+            </div>
+
+
+            <div class="report-statistics">
+
+                <div class="stat-box">
+                    <h2 id="reportAttempts">0</h2>
+                    <p>Total Attempts</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2 id="reportAverage">0%</h2>
+                    <p>Average Score</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2 id="reportBest">0%</h2>
+                    <p>Highest Score</p>
+                </div>
+
+            </div>
+
+
+            <div class="report-card">
+                <h2>Quiz Performance</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Quiz</th>
+                                <th>Score</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTable">
+                            <tr>
+                                <td colspan="4">No attempts recorded yet.</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 AdaptEd | Interactive Learning Platform</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
